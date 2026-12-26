@@ -1,28 +1,16 @@
 # homebrew-tap
 
-Homebrew tap for [lfc](https://github.com/xxnuo/lfc).
+Personal Homebrew tap for xxnuo's packages.
 
-## Install
-
-```bash
-brew install --cask xxnuo/tap/lfc
-```
-
-Or tap first:
+## Usage
 
 ```bash
 brew tap xxnuo/tap
-brew install --cask lfc
 ```
 
-## Upgrade
+### Casks
 
-```bash
-brew upgrade --cask lfc
-```
-
-## Uninstall
-
-```bash
-brew uninstall --cask lfc
-```
+- **`lfc`** — Multi-platform proxy client based on Concord with built-in LazyCat support ([xxnuo/lfc](https://github.com/xxnuo/lfc))
+  ```bash
+  brew install --cask xxnuo/tap/lfc
+  ```
