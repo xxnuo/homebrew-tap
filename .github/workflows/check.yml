@@ -20,11 +20,16 @@ jobs:
           ln -s "$PWD" "$TAP_DIR"
           brew trust xxnuo/tap
 
-      - name: Style & Audit & Livecheck
-        run: |
-          brew style xxnuo/tap/lfc xxnuo/tap/lzc-browser
-          brew audit --cask xxnuo/tap/lfc xxnuo/tap/lzc-browser
-          brew livecheck --cask xxnuo/tap/lfc xxnuo/tap/lzc-browser
+      - name: Style
+        run: brew style xxnuo/tap/lfc xxnuo/tap/lzc-browser xxnuo/tap/lzc-browser-nightly
+
+      - name: Audit
+        run: brew audit --cask xxnuo/tap/lfc xxnuo/tap/lzc-browser xxnuo/tap/lzc-browser-nightly
+
+      - name: Livecheck
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
+        run: brew livecheck --cask xxnuo/tap/lfc xxnuo/tap/lzc-browser xxnuo/tap/lzc-browser-nightly
 
       - name: Install & Verify App Bundle
         run: |
@@ -37,3 +42,7 @@ jobs:
           brew install --cask xxnuo/tap/lzc-browser
           test -x "/Applications/LazyCat Browser.app/Contents/MacOS/LazyCat Browser"
           brew uninstall --cask xxnuo/tap/lzc-browser
+
+          brew install --cask xxnuo/tap/lzc-browser-nightly
+          test -x "/Applications/LazyCat Browser Nightly.app/Contents/MacOS/LazyCat Browser Nightly"
+          brew uninstall --cask xxnuo/tap/lzc-browser-nightly

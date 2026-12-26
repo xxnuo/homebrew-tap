@@ -24,3 +24,7 @@ brew trust xxnuo/tap
   ```bash
   brew install --cask xxnuo/tap/lzc-browser
   ```
+- **`lzc-browser-nightly`** — Nightly channel of LazyCat Browser ([lazycat.cloud](https://lazycat.cloud/))
+  ```bash
+  brew install --cask xxnuo/tap/lzc-browser-nightly
+  ```
