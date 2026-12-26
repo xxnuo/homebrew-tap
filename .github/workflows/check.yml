@@ -22,9 +22,9 @@ jobs:
 
       - name: Style & Audit & Livecheck
         run: |
-          brew style xxnuo/tap/lfc
-          brew audit --cask xxnuo/tap/lfc
-          brew livecheck --cask xxnuo/tap/lfc
+          brew style xxnuo/tap/lfc xxnuo/tap/lzc-browser
+          brew audit --cask xxnuo/tap/lfc xxnuo/tap/lzc-browser
+          brew livecheck --cask xxnuo/tap/lfc xxnuo/tap/lzc-browser
 
       - name: Install & Verify App Bundle
         run: |
@@ -33,3 +33,7 @@ jobs:
           test -x /Applications/lfc.app/Contents/MacOS/LfcCore
           test -x /Applications/lfc.app/Contents/MacOS/lzc-bridge
           brew uninstall --cask xxnuo/tap/lfc
+
+          brew install --cask xxnuo/tap/lzc-browser
+          test -x "/Applications/LazyCat Browser.app/Contents/MacOS/LazyCat Browser"
+          brew uninstall --cask xxnuo/tap/lzc-browser

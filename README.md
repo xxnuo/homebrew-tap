@@ -20,3 +20,7 @@ brew trust xxnuo/tap
   ```bash
   brew install --cask xxnuo/tap/lfc
   ```
+- **`lzc-browser`** — Web browser built on Chromium and Brave with LazyCat integration ([lazycat.cloud](https://lazycat.cloud/))
+  ```bash
+  brew install --cask xxnuo/tap/lzc-browser
+  ```
