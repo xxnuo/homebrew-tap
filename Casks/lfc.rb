@@ -1,9 +1,9 @@
 cask "lfc" do
   arch arm: "arm64", intel: "amd64"
 
-  version "0.9.7-2"
-  sha256 arm:   "5c1b3ef46f158d3bf0c43233279c4f77445ad625b5584e2fc5e954272b9ea387",
-         intel: "2978d66fdd708c46a001ce51c1e67d6488a8d43bb1b90bf42df0869307a7ac61"
+  version "0.9.7-4"
+  sha256 arm:   "fee8c81e4f2368901a8975ca7a2948ff89b77395f8abc45bfa6938cffd38e009",
+         intel: "e17d667fc3ec8f415a86d61a419aefd0ea1d6b63c764667907da6a47795201fc"
 
   url "https://github.com/xxnuo/lfc/releases/download/v#{version}/lfc-#{version}-macos-#{arch}.dmg"
   name "lfc"
