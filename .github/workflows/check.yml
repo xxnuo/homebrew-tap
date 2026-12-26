@@ -1,0 +1,34 @@
+name: Check Casks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Register local tap
+        run: |
+          TAP_DIR="$(brew --repository)/Library/Taps/xxnuo/homebrew-tap"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          rm -rf "$TAP_DIR"
+          ln -s "$PWD" "$TAP_DIR"
+
+      - name: Style & Audit & Livecheck
+        run: |
+          brew style xxnuo/tap/lfc
+          brew audit --cask xxnuo/tap/lfc
+          brew livecheck --cask xxnuo/tap/lfc
+
+      - name: Install & Verify App Bundle
+        run: |
+          brew install --cask xxnuo/tap/lfc
+          test -x /Applications/lfc.app/Contents/MacOS/lfc
+          test -x /Applications/lfc.app/Contents/MacOS/LfcCore
+          test -x /Applications/lfc.app/Contents/MacOS/lzc-bridge
+          brew uninstall --cask xxnuo/tap/lfc
