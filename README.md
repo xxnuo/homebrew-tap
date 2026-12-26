@@ -8,6 +8,12 @@ Personal Homebrew tap for xxnuo's packages.
 brew tap xxnuo/tap
 ```
 
+If Homebrew prompts about an untrusted third-party tap, trust it first:
+
+```bash
+brew trust xxnuo/tap
+```
+
 ### Casks
 
 - **`lfc`** — Multi-platform proxy client based on Concord with built-in LazyCat support ([xxnuo/lfc](https://github.com/xxnuo/lfc))

@@ -18,6 +18,7 @@ jobs:
           mkdir -p "$(dirname "$TAP_DIR")"
           rm -rf "$TAP_DIR"
           ln -s "$PWD" "$TAP_DIR"
+          brew trust xxnuo/tap
 
       - name: Style & Audit & Livecheck
         run: |
